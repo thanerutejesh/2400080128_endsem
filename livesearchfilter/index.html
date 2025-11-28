@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Student Search - Plain CSS</title>
+<style>
+body{font-family:Arial;margin:20px}
+.search{padding:8px;width:320px}
+table{width:80%;border-collapse:collapse;margin-top:12px}
+th, td{padding:8px;border:1px solid #ccc;text-align:left}
+th{background:#f7f7f7}
+</style>
+</head>
+<body>
+<h3>Student Search</h3>
+<input id="q" class="search" placeholder="Search by name or roll" />
+<table>
+<thead><tr><th>Roll</th><th>Name</th></tr></thead>
+<tbody id="tb"></tbody>
+</table>
+
+
+<script>
+const students = [
+{ roll: '101', name: 'Tejesh' },
+{ roll: '102', name: 'Rahul' },
+{ roll: '103', name: 'Anusha' },
+{ roll: '104', name: 'Kiran' },
+];
+
+
+const tb = document.getElementById('tb');
+const q = document.getElementById('q');
+
+
+function render(list){
+tb.innerHTML = '';
+list.forEach(s => {
+const tr = document.createElement('tr');
+tr.innerHTML = `<td>${s.roll}</td><td>${s.name}</td>`;
+tb.appendChild(tr);
+});
+}
+
+
+render(students);
+
+
+q.addEventListener('input', ()=>{
+const val = q.value.trim().toLowerCase();
+const filtered = students.filter(s => s.name.toLowerCase().includes(val) || s.roll.includes(val));
+render(filtered);
+});
+</script>
+</body>
+</html>
